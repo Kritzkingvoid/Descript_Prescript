@@ -1,0 +1,270 @@
+﻿<Window x:Class="Prescript.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Prescript"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" MaxHeight="500" MaxWidth="900" Topmost="True" WindowStyle="None" WindowStartupLocation="CenterScreen" AllowsTransparency="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="10" />
+    </WindowChrome.WindowChrome>
+    <Border BorderThickness="0,10,0,10">
+
+        <Grid  Background="#1A1A1A" ClipToBounds="True">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="Auto" MinHeight="200"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <Rectangle Grid.Row="0" Grid.RowSpan="5" IsHitTestVisible="False" Opacity="0.08">
+                <Rectangle.Fill>
+                    <DrawingBrush TileMode="Tile"
+                    Viewport="0,0,1,4"
+                    ViewportUnits="Absolute"
+                    Stretch="None">
+                        <DrawingBrush.Drawing>
+                            <DrawingGroup>
+                                <GeometryDrawing Brush="#000000">
+                                    <GeometryDrawing.Geometry>
+                                        <RectangleGeometry Rect="0,0,2000,4"/>
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                                <GeometryDrawing Brush="#86bada">
+                                    <GeometryDrawing.Geometry>
+                                        <RectangleGeometry Rect="0,0,2000,2"/>
+                                    </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                            </DrawingGroup>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="RollingScanLine"
+                Grid.Row="0" Grid.RowSpan="5"
+                IsHitTestVisible="False"
+                Height="40"
+                VerticalAlignment="Top">
+                <Rectangle.RenderTransform>
+                    <TranslateTransform x:Name="ScanLineTranslate" Y="-40"/>
+                </Rectangle.RenderTransform>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="Transparent" Offset="0"/>
+                        <GradientStop Color="#0D86BADA" Offset="0.4"/>
+                        <GradientStop Color="#1A86BADA" Offset="0.5"/>
+                        <GradientStop Color="#0D86BADA" Offset="0.6"/>
+                        <GradientStop Color="Transparent" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+                <Rectangle.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard RepeatBehavior="Forever">
+                                <DoubleAnimation
+                        Storyboard.TargetName="ScanLineTranslate"
+                        Storyboard.TargetProperty="Y"
+                        From="-40"
+                        To="490"
+                        Duration="0:0:4"
+                        RepeatBehavior="Forever"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Rectangle.Triggers>
+            </Rectangle>
+
+            <DockPanel Grid.Row="0" LastChildFill="True" Background="Transparent"  MouseLeftButtonDown="TopBar_MouseLeftButtonDown">
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                    <StackPanel Orientation="Horizontal" Margin="20,0">
+                        <Image Source="/img/karma.png" Width="30" Height="30" Margin="0,0" VerticalAlignment="Center" HorizontalAlignment="Center" DockPanel.Dock="Left"/>
+                        <TextBlock  Text="FAIL: " VerticalAlignment="Center" FontSize="15" Foreground="#86bada"  FontFamily="pack://application:,,,/Font/#04b03">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="10"  ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock x:Name="FailCounter" VerticalAlignment="Center" FontSize="15"  Text="0" Foreground="White" FontFamily="pack://application:,,,/Font/#04b03">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="20,0">
+                        <Image Source="/img/grace.png"
+                         Width="30" Height="30" Margin="0,0"
+                         VerticalAlignment="Center"
+                         HorizontalAlignment="Center"
+                         DockPanel.Dock="Left"/>
+                        <TextBlock  Text="SUCCESS: " VerticalAlignment="Center" FontSize="15"  Foreground="#86bada"  FontFamily="pack://application:,,,/Font/#04b03">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock x:Name="SuccessCounter" VerticalAlignment="Center" FontSize="15"  Text="0" Foreground="White" FontFamily="pack://application:,,,/Font/#04b03">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="20,0">
+                        <Image Source="/img/device.png"
+                        Width="30" Height="30" Margin="0,0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        DockPanel.Dock="Left"/>
+                        <TextBlock Text="PRESCRIPTS: " VerticalAlignment="Center" FontSize="15"  Foreground="#86bada" FontFamily="pack://application:,,,/Font/#04b03">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock x:Name="PrescriptCounter" VerticalAlignment="Center" FontSize="15"  Text="0" Foreground="White" FontFamily="pack://application:,,,/Font/#04b03">
+                            <TextBlock.Effect>
+                                <DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="#86bada" Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+
+                    </StackPanel>
+
+                </StackPanel>
+            </DockPanel>
+
+            <Image Source="/img/index.png" Grid.Row="1" Width="200" Height="200" VerticalAlignment="Center" HorizontalAlignment="Center"
+    />
+
+            <TextBlock x:Name="ScrambleText"
+               Grid.Row="2"
+               Text="_ _ _ _ _"
+               Foreground="#86bada"
+               FontSize="20"
+               TextAlignment="Center"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               TextWrapping="NoWrap"
+               FontFamily="pack://application:,,,/Font/#04b03" Margin="-5,18,-5,17">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <!-- START BUTTON -->
+            <!--<Button x:Name="StartBtn"
+            Grid.Row="3"
+            Content="PRESCRIPT"
+            Width="200"
+            Height="50"
+            FontSize="25"
+            Margin="0,30"
+            HorizontalAlignment="Center"
+            Background="Transparent"
+            BorderBrush="Transparent"
+            FontFamily="pack://application:,,,/Font/#Pixelify Sans"
+            Foreground="#66AAFF"
+            Click="StartBtn_Click"/>-->
+            
+            <Button x:Name="PrescriptBtn"
+                Grid.Row="3"
+                Content="PRESCRIPT"
+                Width="200"
+                FontSize="20"
+                Visibility="Hidden"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                FontFamily="pack://application:,,,/Font/#04b03"
+                Foreground="#86bada"
+                Click="PrescriptBtn_Click" Height="55">
+                <Button.Effect>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                </Button.Effect>
+            </Button>
+            <StackPanel x:Name="DecisionPanel2"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Grid.Row="3"  Width="280" Margin="0,30,0,30">
+                <Button x:Name="PrescriptAcceptBtn"
+                    Content="PRESCRIPT"
+                    Width="130"
+                    Height="50"
+                    Margin="10,0"
+                    FontSize="25"
+                    HorizontalAlignment="Center"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    FontFamily="pack://application:,,,/Font/#04b03"
+                    Foreground="#86bada"
+                    Click="PassAcceptBtn_Click">
+                    <Button.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                    </Button.Effect>
+                </Button>
+
+                <Button x:Name="DeleteBtn"
+                    Content="DECLINE"
+                    Width="120"
+                    Height="50"
+                    Margin="10,0"
+                    FontSize="25"
+                    HorizontalAlignment="Center"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    FontFamily="pack://application:,,,/Font/#04b03"
+                    Foreground="#86bada"
+                    Click="DeclineBtn_Click">
+                    <Button.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                    </Button.Effect>
+                </Button>
+            </StackPanel>
+            <StackPanel x:Name="DecisionPanel"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Visibility="Collapsed"
+                Grid.Row="3"  Width="280" Margin="0,30,0,30">
+
+                <Button x:Name="PassBtn"
+                Content="PASS"
+                Width="120"
+                Height="50"
+                Margin="10,0"
+                FontSize="25"
+                HorizontalAlignment="Center"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                FontFamily="pack://application:,,,/Font/#04b03"
+                Foreground="#86bada"
+                Click="PassBtn_Click">
+                    <Button.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                    </Button.Effect>
+                </Button>
+
+                <Button x:Name="FailBtn"
+                Content="FAIL"
+                Width="120"
+                Height="50"
+                Margin="10,0"
+                FontSize="25"
+                HorizontalAlignment="Center"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                FontFamily="pack://application:,,,/Font/#04b03"
+                Foreground="#86bada"
+                Click="FailBtn_Click">
+                    <Button.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#86bada"  Opacity="0.8"/>
+                    </Button.Effect>
+                </Button>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+
+</Window>
