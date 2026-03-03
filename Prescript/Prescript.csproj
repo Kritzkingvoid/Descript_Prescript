@@ -117,6 +117,7 @@
     <Content Include="prescripts\prescripts.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Resource Include="prescripts\prescriptsCopy.txt" />
     <Content Include="sound\scramble.wav">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
