@@ -1,3 +1,2 @@
 ﻿#Example Prescripts
-#"MESSAGE" | Number to 1 - 100 to determine the weight/changce of the prescript appearing | Number to determine the minimum number of times this prescript must appear before it can appear again
-#DON'T LET A SINNER TAKE MORE THAN 20 DAMAGE THIS TURN | 40 | 0
+NOTHING | 40 | 0

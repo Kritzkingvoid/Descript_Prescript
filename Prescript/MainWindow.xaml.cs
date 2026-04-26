@@ -63,7 +63,7 @@ namespace Prescript
         {
             if(_prescriptManager.returnTotalNumberList() <= 0)
             {
-                _scrambler.Start("NO PRESCRIPTS AVAILABLE");   
+                _scrambler.Start("NO PRESCRIPTS AVAILABLE \n Code by: Kritzkingvoid");   
                 return;
             }
 
@@ -135,7 +135,7 @@ namespace Prescript
 
         private void PassAcceptBtn_Click(object sender, RoutedEventArgs e)
         {
-            _scrambler.Start("FAILURE RESULTS IN FILE DELETIONS");
+            _scrambler.Start("FAILURE WILL NOT BE TOLERATED");
             DecisionPanel2.Visibility = Visibility.Collapsed;   
             PrescriptBtn.Visibility = Visibility.Visible;   
         }
